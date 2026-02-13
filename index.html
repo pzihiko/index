@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>С 14 февраля 🌸</title>
+    <style>
+        /* мягкие, пастельные тона */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(145deg, #fff9f9 0%, #ffe9e9 100%);
+            font-family: 'Segoe UI', 'Helvetica Neue', cursive, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px 15px;
+        }
+        .card {
+            max-width: 750px;
+            width: 100%;
+            background: rgba(255, 245, 245, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(231, 76, 110, 0.15);
+            padding: 30px 25px 45px;
+            border: 2px solid #fff6f6;
+            position: relative;
+            overflow: hidden;
+        }
+        /* летающие сердечки (фон) */
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .heart {
+            position: absolute;
+            font-size: 22px;
+            opacity: 0.25;
+            color: #ffa5b0;
+            animation: float 8s infinite ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translateY(20px) rotate(0deg); opacity: 0.1; }
+            50% { transform: translateY(-20px) rotate(10deg); opacity: 0.35; }
+            100% { transform: translateY(20px) rotate(0deg); opacity: 0.1; }
+        }
+        /* главный контент поверх сердечек */
+        .content {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            font-size: 2.4rem;
+            color: #b34167;
+            text-shadow: 2px 2px 0 #ffe3e3;
+            letter-spacing: 3px;
+            word-break: break-word;
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .sub {
+            font-size: 1.2rem;
+            background: #ffd9e2;
+            padding: 8px 24px;
+            border-radius: 50px;
+            color: #912f4b;
+            display: inline-block;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px #ffb6c1;
+            font-weight: 600;
+        }
+        /* галерея — картинки в ряд, адаптивные */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0 30px;
+            width: 100%;
+        }
+        .gallery img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 35px 8px 35px 8px;
+            box-shadow: 0 15px 20px rgba(200, 80, 100, 0.25);
+            border: 5px solid white;
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            background: #ffeef0;
+        }
+        .gallery img:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 20px 30px rgba(255, 120, 140, 0.5);
+            border-color: #ffe0e5;
+        }
+        /* сообщение, как открытка */
+        .message {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 30px;
+            padding: 25px 20px;
+            width: 100%;
+            border: 2px dashed #ff98a8;
+            font-size: 1.3rem;
+color: #59253a;
+            text-align: center;
+            margin: 20px 0 10px;
+            line-height: 1.5;
+            box-shadow: inset 0 0 0 4px #ffeef0, 0 10px 15px #ffd9d9;
+        }
+        .footer-heart {
+            margin-top: 25px;
+            font-size: 2.2rem;
+            letter-spacing: 12px;
+            color: #e35f77;
+            animation: pulse 1.8s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+        /* для мобильных */
+        @media (max-width: 550px) {
+            .card { padding: 20px 15px; }
+            h1 { font-size: 2rem; }
+            .gallery img { width: 140px; height: 140px; }
+            .message { font-size: 1rem; }
+        }
+        @media (max-width: 380px) {
+            .gallery img { width: 120px; height: 120px; }
+        }
+        /*  кнопочка по желанию — можно добавить музыку или валентинку */
+        .btn {
+            background: #ff99aa;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 40px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+            border-bottom: 5px solid #b34167;
+            transition: 0.07s;
+        }
+        .btn:active {
+            border-bottom-width: 2px;
+            transform: translateY(3px);
+        }
+        .btn:hover {
+            background: #ffadba;
+        }
+        a {
+            text-decoration: none;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- плавающие сердечки на заднем плане (чисто для красоты) -->
+        <div class="hearts-bg">
+            <div class="heart" style="top: 5%; left: 5%;">❤️</div>
+            <div class="heart" style="top: 15%; right: 10%; animation-delay: -1s; font-size: 30px;">🧡</div>
+            <div class="heart" style="bottom: 10%; left: 15%; animation-delay: -3s;">💖</div>
+            <div class="heart" style="bottom: 20%; right: 20%; animation-delay: -5s; font-size: 28px;">💗</div>
+            <div class="heart" style="top: 40%; left: 30%; animation-delay: -2s;">💕</div>
+            <div class="heart" style="top: 70%; right: 5%; animation-delay: -4s;">💘</div>
+        </div>
+
+        <div class="content">
+            <h1>C днем Святого Валентина!! </h1>
+            <span class="sub">я люблю тебя🌺</span>
+            
+            
+            <div class="gallery">
+                <img src="black.jpg" alt="ми" loading="lazy">
+                <img src="pink icon.jpg" alt="х" loading="lazy">
+                <img src="ginger.jpg" alt="оа" loading="lazy">
+                <!-- если картинки не загрузятся с первого раза — не волнуйтесь, это ссылки из открытых источников. 
+                     лучше всего скачайте свои картинки, положите рядом и пропишите имена: "kiss.jpg" и т.д. -->
+            </div>
+
+            
+            <div class="message">
+                 Спасибо, что ты есть у меня! <br>
+                 Я очень сильно ценю тебя <br>
+                 и дарю тебе свое сердечко <3 <br>
+            </div>
+
+            
+            <button class="btn" id="surpriseBtn">💗 Нажми 💗</button>
+            <div id="extraHeart" style="margin-top: 15px; font-size: 35px; min-height: 50px;"></div>
+<div class="footer-heart">
+                ❤️ ❤️ ❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // сюрприз 
+        const btn = document.getElementById('surpriseBtn');
+        const heartDiv = document.getElementById('extraHeart');
+        
+        btn.addEventListener('click', function() {
+            heartDiv.innerHTML = '';  
+            let hearts = ['💕', '💞', '💖', '💗', '💓', '❤️', '🧡', '💛', '💚', '💙', '💜', '🤎'];
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    let randomHeart = hearts[Math.floor(Math.random() * hearts.length)];
+                    heartDiv.innerHTML += randomHeart + ' ';
+                }, i * 100);
+            }
+            // подмигивание
+            btn.style.background = '#ff7b8f';
+            setTimeout(() => { btn.style.background = '#ff99aa'; }, 200);
+        });
+    </script>
+
+    
+</body>
+</html>
